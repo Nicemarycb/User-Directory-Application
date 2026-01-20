@@ -1,0 +1,80 @@
+<div class="card">
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">User Registration</h4>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Name Field -->
+      <div class="form-group mb-3">
+        <label for="name" class="form-label">Name *</label>
+        <input
+          type="text"
+          id="name"
+          class="form-control"
+          formControlName="name"
+          [class.is-invalid]="(f['name'].invalid && f['name'].touched) || isSubmitted"
+          placeholder="Enter your full name"
+        >
+        <div class="invalid-feedback">
+          <div *ngIf="f['name'].errors?.['required']">
+            Name is required
+          </div>
+          <div *ngIf="f['name'].errors?.['minlength']">
+            Name must be at least 3 characters
+          </div>
+        </div>
+      </div>
+
+      <!-- Address Field -->
+      <div class="form-group mb-3">
+        <label for="address" class="form-label">Address *</label>
+        <textarea
+          id="address"
+          class="form-control"
+          formControlName="address"
+          [class.is-invalid]="(f['address'].invalid && f['address'].touched) || isSubmitted"
+          rows="2"
+          placeholder="Enter your address"
+        ></textarea>
+        <div class="invalid-feedback">
+          <div *ngIf="f['address'].errors?.['required']">
+            Address is required
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone Field -->
+      <div class="form-group mb-4">
+        <label for="phone" class="form-label">Phone Number *</label>
+        <input
+          type="tel"
+          id="phone"
+          class="form-control"
+          formControlName="phone"
+          [class.is-invalid]="(f['phone'].invalid && f['phone'].touched) || isSubmitted"
+          placeholder="Enter 10-digit phone number"
+        >
+        <div class="invalid-feedback">
+          <div *ngIf="f['phone'].errors?.['required']">
+            Phone number is required
+          </div>
+          <div *ngIf="f['phone'].errors?.['pattern']">
+            Phone number must be exactly 10 digits
+          </div>
+        </div>
+        <small class="text-muted">Enter exactly 10 digits (no spaces or dashes)</small>
+      </div>
+
+      <!-- Buttons -->
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-grow-1">
+          Submit Registration
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="onClear()">
+          Clear
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
